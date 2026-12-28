@@ -107,12 +107,15 @@ class PriceAggregator(DataSource[float]):
 
     def _sanity_check(self, source_prices: List[Tuple[PriceSource, float]]) -> List[Tuple[PriceSource, float]]:
         """Drop sources whose price deviates from the consensus by more than sanity_check_percent."""
+        if self.sanity_check_percent is None:
+            return source_prices
+        threshold = self.sanity_check_percent
         values = [v for _, v in source_prices]
         consensus = statistics.median(values)
         kept: List[Tuple[PriceSource, float]] = []
         for source, v in source_prices:
             deviation_pct = abs(v - consensus) / consensus * 100.0 if consensus else 0.0
-            if deviation_pct > self.sanity_check_percent:
+            if deviation_pct > threshold:
                 logger.warning(
                     "Sanity check skipping {} {} price {}: deviates {:.2f}% from consensus {} (threshold {}%)".format(
                         source.service.name,
@@ -120,7 +123,7 @@ class PriceAggregator(DataSource[float]):
                         source.currency,
                         v,
                         consensus,
-                        self.sanity_check_percent,
+                        threshold,
                     )
                 )
             else:

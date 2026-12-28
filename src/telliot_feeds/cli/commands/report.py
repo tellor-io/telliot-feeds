@@ -118,7 +118,7 @@ def reporter() -> None:
     "sanity_check",
     type=float,
     default=None,
-    help="Percent deviation threshold between sources. Sources whose price deviates from the consensus by more than this percent are skipped. E.g. --sanity-check 50 skips sources more than 50% off consensus.",
+    help="Percent deviation from consensus before a source is skipped. E.g. --sanity-check 50 skips sources >50% off.",
 )
 @click.pass_context
 @async_run  # type: ignore[untyped-decorator]
