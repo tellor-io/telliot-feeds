@@ -8,7 +8,7 @@ from telliot_feeds.feeds.oeth_eth_feed import oeth_eth_median_feed
 @pytest.mark.asyncio
 async def test_oeth_eth_median_feed(caplog, mock_price_feed):
     """Retrieve median OETH/ETH price."""
-    mock_prices = [1200.50, 1205.25]
+    mock_prices = [0.9995, 1.0002]
     mock_price_feed(oeth_eth_median_feed, mock_prices)
     v, _ = await oeth_eth_median_feed.source.fetch_new_datapoint()
 

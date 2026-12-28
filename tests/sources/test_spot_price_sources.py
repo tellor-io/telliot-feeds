@@ -112,6 +112,11 @@ async def test_coinmarketcap(caplog, coinmarketcap_key):
         v, t = await get_price("bct", "usd", service["coinmarketcap"])
         validate_price(v, t)
 
+        # OETH is an ETH-pegged LST; exercise the non-USD `convert` path
+        v, t = await get_price("oeth", "eth", service["coinmarketcap"])
+        validate_price(v, t)
+        assert 0.5 < v < 2.0
+
         def bad_status(*args, **kwargs):
             r = Response()
             r.status_code = 404
