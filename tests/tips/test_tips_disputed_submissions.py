@@ -17,7 +17,7 @@ def deploy(accounts, project):
 
 
 @pytest.mark.asyncio
-async def test_tips_disputed_submissions(deploy, project, mumbai_test_cfg, accounts, chain):
+async def test_tips_disputed_submissions(deploy, project, amoy_test_cfg, accounts, chain):
     """Test to check if tipped query ids are suggested by tip listener after a tip eligible submission is disputed
 
     - Tip a query id
@@ -31,7 +31,7 @@ async def test_tips_disputed_submissions(deploy, project, mumbai_test_cfg, accou
     query_data = matic_usd_median_feed.query.query_data
 
     playground, autopay = deploy
-    node = mumbai_test_cfg.get_endpoint()
+    node = amoy_test_cfg.get_endpoint()
     node.connect()
     txn = playground.submitValue(query_id, int.to_bytes(100, 32, "big"), 0, query_data, sender=accounts[0])
     assert txn.status == 1

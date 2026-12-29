@@ -24,14 +24,14 @@ async def reporter(tellor_360, guaranteed_price_source):
         autopay=contracts.autopay,
         endpoint=contracts.oracle.node,
         account=account,
-        chain_id=80001,
+        chain_id=80002,
         transaction_type=0,
         min_native_token_balance=0,
         datafeed=feed,
         check_rewards=False,
         chainlink_is_frozen_timeout=100,
         chainlink_max_price_change=0.5,
-        chainlink_feed=ChainLinkFeeds[80001],
+        chainlink_feed=ChainLinkFeeds[1],
         wait_period=0,
     )
 

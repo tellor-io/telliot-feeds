@@ -37,7 +37,7 @@ def mock_reporter_contract(deploy_contracts, project, custom_reporter_ape_accoun
 
 @pytest_asyncio.fixture(scope="function")
 async def custom_reporter(
-    mumbai_test_cfg,
+    amoy_test_cfg,
     deploy_contracts,
     mock_reporter_contract,
     monkeypatch,
@@ -47,7 +47,7 @@ async def custom_reporter(
     custom_reporter_name,
 ):
     mock_token_contract, mock_flex_contract, _, _, mock_autopay_contract = deploy_contracts
-    async with TelliotCore(config=mumbai_test_cfg, account_name=custom_reporter_name) as core:
+    async with TelliotCore(config=amoy_test_cfg, account_name=custom_reporter_name) as core:
         contracts = core.get_tellor360_contracts()
         contracts.oracle.abi = project.TellorFlex.contract_type.model_dump().get("abi", [])
         contracts.oracle.address = mock_flex_contract.address
@@ -81,7 +81,7 @@ async def custom_reporter(
                 autopay=contracts.autopay,
                 endpoint=core.endpoint,
                 account=custom_reporter_chained_account,
-                chain_id=80001,
+                chain_id=80002,
                 gas_limit=350000,
                 min_native_token_balance=0,
             )

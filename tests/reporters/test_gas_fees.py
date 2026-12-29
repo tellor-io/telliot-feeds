@@ -11,9 +11,9 @@ from telliot_feeds.reporters.gas import GasFees
 
 
 @pytest_asyncio.fixture(scope="function")
-async def gas_fees_object(mumbai_test_cfg, deploy_contracts, mumbai_test_key_name):
+async def gas_fees_object(amoy_test_cfg, deploy_contracts, amoy_test_key_name):
     """Fixture that build GasFees object."""
-    async with TelliotCore(config=mumbai_test_cfg, account_name=mumbai_test_key_name) as core:
+    async with TelliotCore(config=amoy_test_cfg, account_name=amoy_test_key_name) as core:
         # get PubKey and PrivKey from config files
         account = core.get_account()
 

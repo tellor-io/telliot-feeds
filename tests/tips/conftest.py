@@ -1,3 +1,4 @@
+import pytest
 import pytest_asyncio
 from telliot_core.apps.core import TelliotCore
 from telliot_core.utils.timestamp import TimeStamp
@@ -6,11 +7,26 @@ from telliot_feeds.reporters.tips import CATALOG_QUERY_DATA
 from telliot_feeds.reporters.tips import CATALOG_QUERY_IDS
 
 
+@pytest.fixture(autouse=True)
+def local_multicall(multicall_contract):
+    """Point every tips test's multicall at the locally deployed Multicall3.
+
+    The multicall library resolves MULTICALL3_ADDRESSES by the provider's chain
+    id, and 80002 is in the package's NO_STATE_OVERRIDE set (the Amoy
+    registration in reporters/tips/__init__.py adds a bare int for it), so the
+    state-override fallback is unavailable on amoy and the canonical address
+    has no code on the local node. The session-scoped multicall_contract
+    fixture overrides MULTICALL3_ADDRESSES[Network.Amoy] with the deployed
+    contract, which works with or without state override.
+    """
+    return multicall_contract
+
+
 txn_kwargs = {"gas_limit": 3500000, "legacy_gas_price": 1}
 
 
 @pytest_asyncio.fixture(autouse=True)
-async def autopay_contract_setup(mumbai_test_cfg, accounts, deploy_contracts, mumbai_test_key_name, project):
+async def autopay_contract_setup(amoy_test_cfg, accounts, deploy_contracts, amoy_test_key_name, project):
     mock_token_contract, mock_flex_contract, _, query_data_storage_contract, _ = deploy_contracts
     autopay_contract = accounts[0].deploy(
         project.Autopay,
@@ -18,7 +34,7 @@ async def autopay_contract_setup(mumbai_test_cfg, accounts, deploy_contracts, mu
         query_data_storage_contract.address,
         20,
     )
-    async with TelliotCore(config=mumbai_test_cfg, account_name=mumbai_test_key_name) as core:
+    async with TelliotCore(config=amoy_test_cfg, account_name=amoy_test_key_name) as core:
         # get PubKey and PrivKey from config files
         account = core.get_account()
 
