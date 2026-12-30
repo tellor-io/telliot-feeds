@@ -54,7 +54,6 @@ from telliot_feeds.feeds.grt_usd_feed import grt_usd_median_feed
 from telliot_feeds.feeds.gyd_usd_feed import gyd_usd_median_feed
 from telliot_feeds.feeds.idle_usd_feed import idle_usd_median_feed
 from telliot_feeds.feeds.king_usd_feed import king_usd_median_feed
-from telliot_feeds.feeds.leth_usd_feed import leth_usd_feed
 from telliot_feeds.feeds.link_usd_feed import link_usd_median_feed
 from telliot_feeds.feeds.lsk_usd_feed import lsk_usd_median_feed
 from telliot_feeds.feeds.ltc_usd_feed import ltc_usd_median_feed
@@ -125,7 +124,6 @@ from telliot_feeds.feeds.wbtc_usd_feed import wbtc_usd_median_feed
 from telliot_feeds.feeds.weeth_usd_feed import weeth_usd_median_feed
 from telliot_feeds.feeds.wld_usd_feed import wld_usd_median_feed
 from telliot_feeds.feeds.wmnt_usd_feed import wmnt_usd_median_feed
-from telliot_feeds.feeds.wrseth_usd_feed import wrseth_usd_feed
 from telliot_feeds.feeds.wsteth_feed import wsteth_eth_median_feed
 from telliot_feeds.feeds.wsteth_feed import wsteth_usd_median_feed
 from telliot_feeds.feeds.wusdm_usd_feed import wusdm_usd_feed
@@ -217,11 +215,9 @@ CATALOG_FEEDS: Dict[str, DataFeed[Any]] = {
     "sfrax-usd-spot": sfrax_usd_feed,
     "frax-usd-spot": frax_usd_median_feed,
     "gyd-usd-spot": gyd_usd_median_feed,
-    "leth-usd-spot": leth_usd_feed,
     "frxeth-usd-spot": frxeth_usd_median_feed,
     "ezeth-usd-spot": ezeth_usd_median_feed,
     "weeth-usd-spot": weeth_usd_median_feed,
-    "wrseth-usd-spot": wrseth_usd_feed,
     "mode-usd-spot": mode_usd_median_feed,
     "rseth-usd-spot": rseth_usd_median_feed,
     "tlos-usd-spot": tlos_usd_median_feed,

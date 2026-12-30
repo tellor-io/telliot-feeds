@@ -7,10 +7,10 @@ from telliot_feeds.reporters.tellor_360 import Tellor360Reporter
 
 
 @pytest.mark.asyncio
-async def test_bct_usd_reporter_submit_once(mumbai_test_cfg, deploy_contracts, accounts):
-    """Test reporting bct/usd on mumbai."""
+async def test_bct_usd_reporter_submit_once(amoy_test_cfg, deploy_contracts, accounts):
+    """Test reporting bct/usd on amoy."""
     mock_token_contract, mock_flex_contract, _, _, mock_autopay_contract = deploy_contracts
-    async with TelliotCore(config=mumbai_test_cfg) as core:
+    async with TelliotCore(config=amoy_test_cfg) as core:
         # get PubKey and PrivKey from config files
         account = core.get_account()
 
@@ -32,7 +32,7 @@ async def test_bct_usd_reporter_submit_once(mumbai_test_cfg, deploy_contracts, a
         r = Tellor360Reporter(
             endpoint=core.endpoint,
             account=account,
-            chain_id=80001,
+            chain_id=80002,
             oracle=flex.oracle,
             token=flex.token,
             autopay=flex.autopay,

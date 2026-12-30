@@ -22,7 +22,7 @@ async def reporter(tellor_360, guaranteed_price_source):
         autopay=contracts.autopay,
         endpoint=contracts.oracle.node,
         account=account,
-        chain_id=80001,
+        chain_id=80002,
         transaction_type=0,
         min_native_token_balance=0,
         datafeed=feed,

@@ -83,7 +83,6 @@ coingecko_coin_id = {
     "frxeth": "frax-ether",
     "ezeth": "renzo-restaked-eth",
     "weeth": "wrapped-eeth",
-    "wrseth": "wrapped-rseth",
     "rseth": "kelp-dao-restaked-eth",
     "mode": "mode",
     "tlos": "telos",

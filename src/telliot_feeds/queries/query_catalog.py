@@ -511,12 +511,6 @@ query_catalog.add_entry(
 )
 
 query_catalog.add_entry(
-    tag="leth-usd-spot",
-    title="LETH/USD spot price",
-    q=SpotPrice(asset="leth", currency="usd"),
-)
-
-query_catalog.add_entry(
     tag="frxeth-usd-spot",
     title="FRXETH/USD spot price",
     q=SpotPrice(asset="frxeth", currency="usd"),
@@ -538,12 +532,6 @@ query_catalog.add_entry(
     tag="weeth-usd-spot",
     title="WEETH/USD spot price",
     q=SpotPrice(asset="weeth", currency="usd"),
-)
-
-query_catalog.add_entry(
-    tag="wrseth-usd-spot",
-    title="WRSETH/USD spot price",
-    q=SpotPrice(asset="wrseth", currency="usd"),
 )
 
 query_catalog.add_entry(

@@ -20,7 +20,7 @@ async def test_http_error(tellor_360, chain):
         endpoint=contracts.oracle.node,
         account=account,
         signature_account=account,
-        chain_id=5,
+        chain_id=1,
         transaction_type=0,
         min_native_token_balance=0,
         datafeed=matic_usd_median_feed,

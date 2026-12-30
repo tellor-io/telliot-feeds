@@ -24,7 +24,7 @@ from tests.utils.utils import passing_bool_w_status
 logger = get_logger(__name__)
 
 txn_kwargs = {"gas_limit": 3500000, "legacy_gas_price": 1}
-CHAIN_ID = 80001
+CHAIN_ID = 80002
 
 
 @pytest.mark.asyncio
@@ -362,7 +362,7 @@ async def test_tbr_tip_increment(tellor_360, guaranteed_price_source, caplog, ch
         "autopay": contracts.autopay,
         "endpoint": contracts.oracle.node,
         "account": account,
-        "chain_id": 5,  # set chain id to 5 so it checks tbr
+        "chain_id": 1,  # set chain id to a CHAINS_WITH_TBR chain so it checks tbr
         "transaction_type": 0,
         "wait_period": 0,
         "min_native_token_balance": 0,
@@ -567,7 +567,7 @@ async def test_reset_datafeed(tellor_flex_reporter, chain):
         autopay=r.autopay,
         endpoint=r.endpoint,
         account=r.account,
-        chain_id=80001,
+        chain_id=80002,
         transaction_type=0,
         datafeed=CATALOG_FEEDS["trb-usd-spot"],
         min_native_token_balance=0,
@@ -578,7 +578,7 @@ async def test_reset_datafeed(tellor_flex_reporter, chain):
         autopay=r.autopay,
         endpoint=r.endpoint,
         account=r.account,
-        chain_id=80001,
+        chain_id=80002,
         transaction_type=0,
         min_native_token_balance=0,
     )

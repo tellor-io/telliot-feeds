@@ -11,6 +11,7 @@ from telliot_feeds.cli.utils import get_accounts_from_name
 from telliot_feeds.cli.utils import reporter_cli_core
 from telliot_feeds.feeds import CATALOG_FEEDS
 from telliot_feeds.reporters.customized.conditional_reporter import ConditionalReporter
+from telliot_feeds.sources.price_aggregator import PriceAggregator
 from telliot_feeds.utils.cfg import check_endpoint
 from telliot_feeds.utils.cfg import setup_config
 from telliot_feeds.utils.log import get_logger
@@ -42,6 +43,13 @@ def conditional_reporter() -> None:
     type=int,
     default=85500,
 )
+@click.option(
+    "--sanity-check",
+    "sanity_check",
+    type=float,
+    default=None,
+    help="Percent deviation from consensus before a source is skipped. E.g. --sanity-check 50 skips sources >50% off.",
+)
 @click.pass_context
 @async_run  # type: ignore[untyped-decorator]
 async def conditional(
@@ -67,6 +75,7 @@ async def conditional(
     query_tag: str,
     unsafe: bool,
     skip_manual_feeds: bool,
+    sanity_check: Optional[float],
 ) -> None:
     """Report values to Tellor oracle if certain conditions are met."""
     click.echo("Starting Conditional Reporter...")
@@ -77,6 +86,12 @@ async def conditional(
     datafeed = CATALOG_FEEDS.get(query_tag)
     if datafeed is None:
         raise click.UsageError(f"Invalid query tag: {query_tag}, enter a valid query tag with API support, use --help")
+
+    if sanity_check is not None:
+        if isinstance(datafeed.source, PriceAggregator):
+            datafeed.source.sanity_check_percent = sanity_check
+        else:
+            logger.warning(f"--sanity-check ignored: the source for {query_tag} is not a PriceAggregator")
 
     accounts = get_accounts_from_name(account_str)
     if not accounts:

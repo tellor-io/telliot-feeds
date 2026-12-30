@@ -152,7 +152,7 @@ async def test_report_for_bad_calldata(tellor_360, chain):
         autopay=contracts.autopay,
         endpoint=contracts.oracle.node,
         account=account,
-        chain_id=80001,
+        chain_id=80002,
         transaction_type=0,
         legacy_gas_price=1,
         gas_limit=350000,

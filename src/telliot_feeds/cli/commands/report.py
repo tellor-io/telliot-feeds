@@ -22,6 +22,7 @@ from telliot_feeds.feeds.tellor_rng_feed import assemble_rng_datafeed
 from telliot_feeds.reporters.flashbot import FlashbotsReporter
 from telliot_feeds.reporters.rng_interval import RNGReporter
 from telliot_feeds.reporters.tellor_360 import Tellor360Reporter
+from telliot_feeds.sources.price_aggregator import PriceAggregator
 from telliot_feeds.utils.cfg import check_endpoint
 from telliot_feeds.utils.cfg import setup_config
 from telliot_feeds.utils.log import get_logger
@@ -112,6 +113,13 @@ def reporter() -> None:
     help="optionaly ignore time based rewards in profit calculations. relevant only on eth-mainnet/eth-testnets",
     default=False,
 )
+@click.option(
+    "--sanity-check",
+    "sanity_check",
+    type=float,
+    default=None,
+    help="Percent deviation from consensus before a source is skipped. E.g. --sanity-check 50 skips sources >50% off.",
+)
 @click.pass_context
 @async_run  # type: ignore[untyped-decorator]
 async def report(
@@ -145,6 +153,7 @@ async def report(
     ignore_tbr: bool,
     unsafe: bool,
     skip_manual_feeds: bool,
+    sanity_check: Optional[float],
 ) -> None:
     """Report values to Tellor oracle"""
     ctx.obj["ACCOUNT_NAME"] = account_str
@@ -199,6 +208,12 @@ async def report(
             chosen_feed = await assemble_rng_datafeed(timestamp=rng_timestamp)
         else:
             chosen_feed = None
+
+        if sanity_check is not None and chosen_feed is not None:
+            if isinstance(chosen_feed.source, PriceAggregator):
+                chosen_feed.source.sanity_check_percent = sanity_check
+            else:
+                logger.warning("--sanity-check ignored: the chosen feed's source is not a PriceAggregator")
 
         print_reporter_settings(
             signature_address=sig_acct_addr,

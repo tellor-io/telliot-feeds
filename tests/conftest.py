@@ -53,11 +53,6 @@ def setup(chain):
     chain.restore(snapshot)
 
 
-@pytest.fixture(scope="session")
-def mumbai_test_key_name():
-    return "mumbai_test_key"
-
-
 @pytest.fixture(autouse=True, scope="session")
 def amoy_test_key_name():
     return "amoy_test_key"
@@ -103,31 +98,15 @@ def guaranteed_price_source():
 
 
 @pytest.fixture(autouse=True, scope="session")  # keyfile contents identical every test; per-test re-add cost ~1.3s/test
-def sender(accounts, mumbai_test_key_name):
-    accts = find_accounts(chain_id=80001, name=mumbai_test_key_name)
-
-    for acct in accts:
-        if acct.name == mumbai_test_key_name:
-            acct.delete()
-            break
-    acct = ChainedAccount.add(
-        mumbai_test_key_name,
-        chains=80001,
-        key=accounts[0].private_key,
-        password="",
-    )
-
-    return accounts[0]
-
-
-@pytest.fixture(autouse=True, scope="session")  # keyfile contents identical every test; per-test re-add cost ~1.3s/test
 def amoy_test_key(accounts, amoy_test_key_name):
-    accts = find_accounts(chain_id=80002, name=amoy_test_key_name)
+    # Search by name only: the keystore holds one keyfile per name, and a stale
+    # entry registered under an older chain id would otherwise survive the
+    # delete-and-readd below, making ChainedAccount.add raise "already exists".
+    accts = find_accounts(name=amoy_test_key_name)
 
     for acct in accts:
         if acct.name == amoy_test_key_name:
             acct.delete()
-            break
     acct = ChainedAccount.add(
         amoy_test_key_name,
         chains=80002,
@@ -140,12 +119,11 @@ def amoy_test_key(accounts, amoy_test_key_name):
 
 @pytest.fixture(autouse=True, scope="session")  # keyfile contents identical every test; per-test re-add cost ~1.3s/test
 def sepolia_test_key(accounts, sepolia_test_key_name):
-    accts = find_accounts(chain_id=11155111, name=sepolia_test_key_name)
+    accts = find_accounts(name=sepolia_test_key_name)
 
     for acct in accts:
         if acct.name == sepolia_test_key_name:
             acct.delete()
-            break
     acct = ChainedAccount.add(
         sepolia_test_key_name,
         chains=11155111,
@@ -157,14 +135,13 @@ def sepolia_test_key(accounts, sepolia_test_key_name):
 
 @pytest.fixture(scope="function")
 def custom_reporter_chained_account(accounts, custom_reporter_name):
-    accts = find_accounts(chain_id=80001, name=custom_reporter_name)
+    accts = find_accounts(name=custom_reporter_name)
     for acct in accts:
         if acct.name == custom_reporter_name:
             acct.delete()
-            break
     acct = ChainedAccount.add(
         custom_reporter_name,
-        chains=80001,
+        chains=80002,
         key=accounts[2].private_key,
         password="",
     )
@@ -225,13 +202,8 @@ def deploy_contracts(project, accounts):
 @pytest.fixture(scope="session")
 def multicall_contract(project, accounts):
     mc = accounts[0].deploy(project.Multicall3)
-    MULTICALL3_ADDRESSES[Network.Mumbai] = mc.address
+    MULTICALL3_ADDRESSES[Network.Amoy] = mc.address
     multicall.state_override_supported = lambda _: False
-
-
-@pytest.fixture(scope="session")
-def mumbai_test_cfg(connected_provider):
-    return local_node_cfg(chain_id=80001)
 
 
 @pytest.fixture(scope="session")
@@ -241,15 +213,14 @@ def amoy_test_cfg(connected_provider):
 
 @pytest.fixture
 def random_key_no_funds(accounts):
-    accts = find_accounts(chain_id=80001, name="random_key_no_funds")
+    accts = find_accounts(name="random_key_no_funds")
 
     for acct in accts:
         if acct.name == "random_key_no_funds":
             acct.delete()
-            break
     acct = ChainedAccount.add(
         "random_key_no_funds",
-        chains=80001,
+        chains=80002,
         key="91e607f51e79a3d4cb45126c67a539abf9e34461ac95320d666b009762cd392b",
         password="",
     )
@@ -257,11 +228,11 @@ def random_key_no_funds(accounts):
 
 
 @pytest_asyncio.fixture(scope="function")
-async def tellor_360(project, accounts, mumbai_test_cfg, deploy_contracts, chain, mumbai_test_key_name):
+async def tellor_360(project, accounts, amoy_test_cfg, deploy_contracts, chain, amoy_test_key_name):
     token, oracle, _, _, autopay = deploy_contracts
     flexabi = project.TellorFlex.contract_type.model_dump().get("abi", [])
     autopayabi = project.Autopay.contract_type.model_dump().get("abi", [])
-    async with TelliotCore(config=mumbai_test_cfg, account_name=mumbai_test_key_name) as core:
+    async with TelliotCore(config=amoy_test_cfg, account_name=amoy_test_key_name) as core:
         account = core.get_account()
 
         tellor360 = core.get_tellor360_contracts()
@@ -288,8 +259,8 @@ async def tellor_360(project, accounts, mumbai_test_cfg, deploy_contracts, chain
 
 
 @pytest_asyncio.fixture(scope="function")
-async def tellor_flex_reporter(accounts, mumbai_test_cfg, deploy_contracts, mumbai_test_key_name):
-    async with TelliotCore(config=mumbai_test_cfg, account_name=mumbai_test_key_name) as core:
+async def tellor_flex_reporter(accounts, amoy_test_cfg, deploy_contracts, amoy_test_key_name):
+    async with TelliotCore(config=amoy_test_cfg, account_name=amoy_test_key_name) as core:
         mock_token_contract, mock_flex_contract, _, _, mock_autopay_contract = deploy_contracts
         account = core.get_account()
 
@@ -309,7 +280,7 @@ async def tellor_flex_reporter(accounts, mumbai_test_cfg, deploy_contracts, mumb
             autopay=flex.autopay,
             endpoint=core.endpoint,
             account=account,
-            chain_id=80001,
+            chain_id=80002,
             transaction_type=0,
             min_native_token_balance=0,
         )

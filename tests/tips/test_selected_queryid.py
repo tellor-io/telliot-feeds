@@ -244,10 +244,10 @@ async def test_onetimetip_and_feedtip_pt_gt0(autopay_contract_setup, chain):
 
 @pytest.mark.skip(reason="Etherscan API key required")
 @pytest.mark.asyncio
-async def test_rng(autopay_contract_setup, mumbai_test_cfg, caplog, mumbai_test_key_name):
+async def test_rng(autopay_contract_setup, amoy_test_cfg, caplog, amoy_test_key_name):
     """Test RNG tip and submission"""
     flex = autopay_contract_setup
-    core = TelliotCore(config=mumbai_test_cfg, account_name=mumbai_test_key_name)
+    core = TelliotCore(config=amoy_test_cfg, account_name=amoy_test_key_name)
     account = core.get_account()
     reporter = Tellor360Reporter(
         oracle=flex.oracle,
@@ -255,7 +255,7 @@ async def test_rng(autopay_contract_setup, mumbai_test_cfg, caplog, mumbai_test_
         autopay=flex.autopay,
         endpoint=core.endpoint,
         account=account,
-        chain_id=80001,
+        chain_id=80002,
         transaction_type=0,
         expected_profit=100,
         ignore_tbr=False,
@@ -286,10 +286,10 @@ async def test_rng(autopay_contract_setup, mumbai_test_cfg, caplog, mumbai_test_
 
 
 @pytest.mark.asyncio
-async def test_skip_manual_feed(autopay_contract_setup, mumbai_test_cfg, caplog, mumbai_test_key_name):
+async def test_skip_manual_feed(autopay_contract_setup, amoy_test_cfg, caplog, amoy_test_key_name):
     """Test skip manual feed"""
     flex = autopay_contract_setup
-    core = TelliotCore(config=mumbai_test_cfg, account_name=mumbai_test_key_name)
+    core = TelliotCore(config=amoy_test_cfg, account_name=amoy_test_key_name)
     account = core.get_account()
     reporter = Tellor360Reporter(
         oracle=flex.oracle,
@@ -297,7 +297,7 @@ async def test_skip_manual_feed(autopay_contract_setup, mumbai_test_cfg, caplog,
         autopay=flex.autopay,
         endpoint=core.endpoint,
         account=account,
-        chain_id=80001,
+        chain_id=80002,
         transaction_type=0,
         expected_profit=100,
         ignore_tbr=False,

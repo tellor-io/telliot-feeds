@@ -173,3 +173,6 @@ reported_pools.pickle
 tenv
 env
 .venv
+
+# Hermes agent files
+.hermes/

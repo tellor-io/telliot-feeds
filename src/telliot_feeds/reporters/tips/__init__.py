@@ -50,13 +50,6 @@ add_multicall_support(
 )
 
 add_multicall_support(
-    network="Filecoin Hyperspace Testnet",
-    network_id=3141,
-    state_override=False,
-    multicall3_address="0x08e08170712c7751b45b38865B97A50855c8ab13",
-)
-
-add_multicall_support(
     network="Filecoin calibration Testnet",
     network_id=314159,
     state_override=False,
@@ -71,115 +64,10 @@ add_multicall_support(
 )
 
 add_multicall_support(
-    network="Pulsechain",
-    network_id=369,
-    state_override=False,
-    multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
-)
-
-add_multicall_support(
-    network="Pulsechain Testnet",
-    network_id=943,
-    state_override=False,
-    multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
-)
-
-add_multicall_support(
-    network="Manta Testnet",
-    network_id=3441005,
-    state_override=False,
-    multicall3_address="0x211B1643b95Fe76f11eD8880EE810ABD9A4cf56C",
-)
-
-add_multicall_support(
-    network="Base Goerli",
-    network_id=84531,
-    state_override=False,
-    multicall3_address="0x8252eA5560755e6707c97C72e008CF22Ce0ca85F",
-)
-
-add_multicall_support(
-    network="Mantle Testnet",
-    network_id=5001,
-    state_override=False,
-    multicall3_address="0xbc3295180704476e4D40400b39d1d75892D91327",
-)
-
-add_multicall_support(
     network="Mantle",
     network_id=5000,
     state_override=False,
     multicall3_address="0x5Dbd743481a4027d6632E169592860a1Ca38C637",
-)
-
-add_multicall_support(
-    network="Polygon zkEVM Cardona Testnet",
-    network_id=2442,
-    state_override=False,
-    multicall3_address="0x7Fa83caCD47589fB192A680CD809430D995f98e8",
-)
-
-add_multicall_support(
-    network="Polygon zkEVM",
-    network_id=1101,
-    state_override=False,
-    multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
-)
-
-add_multicall_support(
-    network="Linea Goerli",
-    network_id=59140,
-    state_override=False,
-    multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
-)
-
-add_multicall_support(
-    network="Linea",
-    network_id=59144,
-    state_override=False,
-    multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
-)
-
-add_multicall_support(
-    network="Linea Sepolia",
-    network_id=59141,
-    state_override=False,
-    multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
-)
-
-add_multicall_support(
-    network="Kyoto Testnet",
-    network_id=1998,
-    state_override=False,
-    multicall3_address="0x0D474E0905F99ED1E06F727938B6cF851340c865",
-)
-
-add_multicall_support(
-    network="Skale Europa Testnet",
-    network_id=1444673419,
-    state_override=False,
-    multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
-)
-
-add_multicall_support(
-    network="Skale Europa Mainnet",
-    network_id=2046399126,
-    state_override=False,
-    multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
-)
-
-add_multicall_support(
-    network="zkSync Era Mainnet",
-    network_id=324,
-    state_override=False,
-    multicall3_address="0xF9cda624FBC7e059355ce98a31693d299FACd963",
-)
-
-add_multicall_support(
-    network="zkSync Era Sepolia Testnet",
-    network_id=300,
-    state_override=False,
-    multicall3_address="0xF9cda624FBC7e059355ce98a31693d299FACd963",
 )
 
 add_multicall_support(
@@ -232,52 +120,10 @@ add_multicall_support(
 )
 
 add_multicall_support(
-    network="puff-bob-jznbxtoq7h",
-    network_id=111,
-    state_override=False,
-    multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
-)
-
-add_multicall_support(
     network="bob",
     network_id=60808,
     state_override=False,
     multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
-)
-
-add_multicall_support(
-    network="mode-sepolia-vtnhnpim72",
-    network_id=919,
-    state_override=False,
-    multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
-)
-
-add_multicall_support(
-    network="telos EVM testnet",
-    network_id=41,
-    state_override=False,
-    multicall3_address="0x2aD2e05661Ff30BCF1D58c311eAD5D5f4ECEeFDf",
-)
-
-add_multicall_support(
-    network="Atleta Olympia",
-    network_id=2340,
-    state_override=False,
-    multicall3_address="0x2aD2e05661Ff30BCF1D58c311eAD5D5f4ECEeFDf",
-)
-
-add_multicall_support(
-    network="Taraxa Testnet",
-    network_id=842,
-    state_override=False,
-    multicall3_address="0x33e45BbfDa4687Aab280c2c93fa027ba61c4A0eA",
-)
-
-add_multicall_support(
-    network="Rari Chain Testnet",
-    network_id=1918988905,
-    state_override=False,
-    multicall3_address="0xFEf60Df67Ac10Ebee1cd70Ef9e7AF6AF6c449bf4",
 )
 
 add_multicall_support(
@@ -288,22 +134,8 @@ add_multicall_support(
 )
 
 add_multicall_support(
-    network="Scroll",
-    network_id=534352,
-    state_override=False,
-    multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
-)
-
-add_multicall_support(
     network="Base",
     network_id=8453,
-    state_override=False,
-    multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
-)
-
-add_multicall_support(
-    network="Lisk",
-    network_id=1135,
     state_override=False,
     multicall3_address="0xcA11bde05977b3631167028862bE2a173976CA11",
 )

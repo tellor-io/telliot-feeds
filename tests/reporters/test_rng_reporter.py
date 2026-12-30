@@ -31,7 +31,7 @@ async def test_report(tellor_360, chain):
         autopay=contracts.autopay,
         endpoint=contracts.oracle.node,
         account=account,
-        chain_id=80001,
+        chain_id=80002,
         transaction_type=0,
         min_native_token_balance=0,
     )
@@ -72,7 +72,7 @@ async def test_missing_blockhash(tellor_360, monkeypatch, caplog, chain):
         autopay=contracts.autopay,
         endpoint=contracts.oracle.node,
         account=account,
-        chain_id=80001,
+        chain_id=80002,
         transaction_type=0,
         min_native_token_balance=0,
     )

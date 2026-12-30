@@ -122,6 +122,22 @@ def test_custom_gas_flag():
     assert expected in result.output
 
 
+def test_sanity_check_option_type():
+    """--sanity-check is a recognized option and rejects a non-float value."""
+    runner = CliRunner()
+    result = runner.invoke(cli_main, ["report", "--sanity-check", "notafloat"])
+    assert result.exit_code == 2
+    assert "Invalid value" in result.output or "not a valid floating point" in result.output
+
+
+def test_conditional_sanity_check_option_type():
+    """conditional --sanity-check is a recognized option and rejects a non-float value."""
+    runner = CliRunner()
+    result = runner.invoke(cli_main, ["conditional", "--sanity-check", "notafloat"])
+    assert result.exit_code == 2
+    assert "Invalid value" in result.output or "not a valid floating point" in result.output
+
+
 def test_stake_flag():
     """Test using the stake flag."""
     runner = CliRunner()

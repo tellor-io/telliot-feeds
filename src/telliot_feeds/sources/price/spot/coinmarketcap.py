@@ -18,7 +18,7 @@ from telliot_feeds.utils.log import get_logger
 logger = get_logger(__name__)
 
 # Source: see "API token list" https://coinmarketcap.com/api/documentation/v1/#introduction
-# USD pairs only for now.
+# Non-USD quotes are served via the API's `convert` parameter.
 coinmarketcap_ids = {
     "susde": "29471",
     "fbtc": "32306",
@@ -29,6 +29,7 @@ coinmarketcap_ids = {
     "bct": "12949",
     "saga": "30372",
     "sfrxusd": "36038",
+    "oeth": "24277",
 }
 
 API_KEY = TelliotConfig().api_keys.find(name="coinmarketcap")[0].key
@@ -57,7 +58,7 @@ class CoinMarketCapSpotPriceService(WebPriceService):
             raise Exception(f"Asset not supported: {asset}. Only assets with ID mappings are supported.")
 
         request_url = "https://pro-api.coinmarketcap.com/v1/cryptocurrency/quotes/latest"
-        parameters = {"id": coinmarketcap_ids[asset_lower]}
+        parameters = {"id": coinmarketcap_ids[asset_lower], "convert": currency}
         logger.debug(f"Using CoinMarketCap ID {coinmarketcap_ids[asset_lower]} for asset {asset}")
 
         headers = {

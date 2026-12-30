@@ -7,8 +7,8 @@ from telliot_feeds.reporters.tips.multicall_functions.multicall_autopay import M
 
 
 @pytest_asyncio.fixture(scope="function")
-async def setattr_autopay(mumbai_test_cfg):
-    async with TelliotCore(config=mumbai_test_cfg) as core:
+async def setattr_autopay(amoy_test_cfg):
+    async with TelliotCore(config=amoy_test_cfg) as core:
 
         flex = core.get_tellor360_contracts()
         call = MulticallAutopay()
