@@ -209,8 +209,11 @@ async def report(
         else:
             chosen_feed = None
 
-        if sanity_check is not None and chosen_feed is not None and isinstance(chosen_feed.source, PriceAggregator):
-            chosen_feed.source.sanity_check_percent = sanity_check
+        if sanity_check is not None and chosen_feed is not None:
+            if isinstance(chosen_feed.source, PriceAggregator):
+                chosen_feed.source.sanity_check_percent = sanity_check
+            else:
+                logger.warning("--sanity-check ignored: the chosen feed's source is not a PriceAggregator")
 
         print_reporter_settings(
             signature_address=sig_acct_addr,
